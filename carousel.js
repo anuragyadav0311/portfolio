@@ -1,22 +1,16 @@
 for (const carousel of document.querySelectorAll(".profile-carousel")) {
-    const track = carousel.querySelector(".profile-cards");
+    const track = carousel.querySelector(".profile-entries");
     const cards = [...track.children];
     const controls = carousel.querySelector(".carousel-controls");
     const count = carousel.querySelector(".carousel-count");
-    const play = carousel.querySelector(".carousel-play");
     const status = carousel.querySelector(".carousel-status");
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     let position = 0;
     let target = null;
     let cardWidth = 0;
     let active = -1;
-    let visible = false;
-    let hovered = false;
-    let focused = false;
-    let playing = !reducedMotion.matches;
     let frame = 0;
     let lastFrame = 0;
-    let lastAction = performance.now();
     let drag = null;
     let suppressClick = false;
 
@@ -24,7 +18,7 @@ for (const carousel of document.querySelectorAll(".profile-carousel")) {
     const nearest = (index) => wrap(index - position + cards.length / 2) - cards.length / 2;
 
     function paint() {
-        const radius = (cardWidth + 25) * .99;
+        const radius = (cardWidth + 25) * 1.3;
         for (const [index, card] of cards.entries()) {
             const offset = nearest(index);
             const angle = offset * .73;
@@ -32,9 +26,9 @@ for (const carousel of document.querySelectorAll(".profile-carousel")) {
             const x = Math.sin(angle) * radius;
             const z = (Math.cos(angle) - 1) * radius;
             card.style.transform = `translate3d(${x}px,${distance * 5}px,${z}px) rotateY(${-angle}rad) rotateZ(${-offset * 5}deg)`;
-            card.style.opacity = Math.max(0, Math.min(1 - distance * .31, (1.86 - distance) * 3));
+            card.style.opacity = Math.max(0, Math.min(1 - distance * .69, (1.6 - distance) * 2));
             card.style.zIndex = String(Math.ceil((cards.length - distance) * 100));
-            card.style.visibility = distance < 1.86 ? "visible" : "hidden";
+            card.style.visibility = distance < 1.6 ? "visible" : "hidden";
         }
         const index = wrap(Math.round(position));
         if (active !== index) {
@@ -44,8 +38,7 @@ for (const carousel of document.querySelectorAll(".profile-carousel")) {
     }
 
     function wake() {
-        if (frame || !visible || document.hidden) return;
-        if (target === null && (!playing || hovered || focused || drag)) return;
+        if (frame || target === null) return;
         frame = requestAnimationFrame(tick);
     }
 
@@ -53,16 +46,12 @@ for (const carousel of document.querySelectorAll(".profile-carousel")) {
         frame = 0;
         const elapsed = lastFrame ? Math.min(now - lastFrame, 40) : 0;
         lastFrame = now;
-        if (target !== null) {
-            const remaining = target - position;
-            if (Math.abs(remaining) < .004 || reducedMotion.matches) {
-                position = wrap(target);
-                target = null;
-            } else {
-                position += remaining * (1 - Math.exp(-elapsed / 85));
-            }
-        } else if (now - lastAction >= 3000) {
-            position = wrap(position + elapsed * .014 / (cardWidth + 25));
+        const remaining = target - position;
+        if (Math.abs(remaining) < .004 || reducedMotion.matches) {
+            position = wrap(target);
+            target = null;
+        } else {
+            position += remaining * (1 - Math.exp(-elapsed / 85));
         }
         paint();
         wake();
@@ -70,11 +59,10 @@ for (const carousel of document.querySelectorAll(".profile-carousel")) {
     }
 
     function select(index) {
-        lastAction = performance.now();
         const cardIndex = wrap(index);
         target = position + nearest(index);
         status.textContent = `${cards[cardIndex].querySelector("h4").textContent}, ${cardIndex + 1} of ${cards.length}`;
-        if (reducedMotion.matches || !visible) {
+        if (reducedMotion.matches) {
             position = cardIndex;
             target = null;
             paint();
@@ -82,24 +70,9 @@ for (const carousel of document.querySelectorAll(".profile-carousel")) {
         wake();
     }
 
-    function updatePlay() {
-        play.textContent = playing ? "Pause" : "Play";
-        play.disabled = reducedMotion.matches;
-        if (play.disabled) play.title = "Autoplay is off with reduced motion";
-        else play.removeAttribute("title");
-        wake();
-    }
-
     controls.addEventListener("click", (event) => {
-        const button = event.target.closest("button");
-        if (!button) return;
-        if (button === play) {
-            playing = !playing;
-            lastAction = performance.now();
-            updatePlay();
-        } else {
-            select(Math.round(target ?? position) + Number(button.dataset.carouselStep));
-        }
+        const button = event.target.closest("[data-carousel-step]");
+        if (button) select(Math.round(target ?? position) + Number(button.dataset.carouselStep));
     });
 
     carousel.addEventListener("keydown", (event) => {
@@ -107,16 +80,8 @@ for (const carousel of document.querySelectorAll(".profile-carousel")) {
         event.preventDefault();
         select(Math.round(target ?? position) + (event.key === "ArrowRight" ? 1 : -1));
     });
-    track.addEventListener("focus", () => { focused = true; });
-    track.addEventListener("blur", () => {
-        focused = false;
-        wake();
-    });
-    track.addEventListener("pointerenter", (event) => { hovered = event.pointerType === "mouse"; });
     track.addEventListener("pointerleave", () => {
-        hovered = false;
         if (drag && !drag.moved) drag = null;
-        wake();
     });
 
     track.addEventListener("pointerdown", (event) => {
@@ -130,6 +95,9 @@ for (const carousel of document.querySelectorAll(".profile-carousel")) {
             if (Math.abs(event.clientX - drag.start) < 6) return;
             drag.moved = true;
             target = null;
+            cancelAnimationFrame(frame);
+            frame = 0;
+            lastFrame = 0;
             track.setPointerCapture(event.pointerId);
             track.setAttribute("data-dragging", "");
         }
@@ -149,29 +117,16 @@ for (const carousel of document.querySelectorAll(".profile-carousel")) {
         drag = null;
         track.removeAttribute("data-dragging");
         if (suppressClick) select(Math.round(position + momentum));
-        else wake();
     }
     track.addEventListener("pointerup", finishDrag);
     track.addEventListener("pointercancel", finishDrag);
     track.addEventListener("lostpointercapture", finishDrag);
     track.addEventListener("click", (event) => {
         if (suppressClick) return;
-        const card = event.target.closest(".profile-card");
+        const card = event.target.closest(".profile-entry");
         if (card) select(cards.indexOf(card));
     });
 
-    reducedMotion.addEventListener("change", () => {
-        if (reducedMotion.matches) {
-            playing = false;
-            select(Math.round(target ?? position));
-        }
-        updatePlay();
-    });
-    document.addEventListener("visibilitychange", wake);
-    new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        wake();
-    }).observe(carousel);
     new ResizeObserver(() => {
         cardWidth = cards[0].offsetWidth;
         paint();
@@ -182,5 +137,6 @@ for (const carousel of document.querySelectorAll(".profile-carousel")) {
     track.setAttribute("aria-label", "Use the left and right arrow keys to switch cards");
     track.setAttribute("role", "group");
     controls.hidden = false;
-    updatePlay();
+    cardWidth = cards[0].offsetWidth;
+    paint();
 }
