@@ -964,6 +964,61 @@ main [id], #contact { scroll-margin-top: calc(var(--header-height) + 12px); }
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(10px, 1.4vw, 20px);
 }
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.has-carousel {
+    --carousel-card: clamp(207px, 69vw, 320px);
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    overflow: clip;
+    background: radial-gradient(ellipse at 50% 20%, #5d3c1877, transparent 67%), var(--ink);
+}
+.has-carousel .profile-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    perspective: 2500px;
+    padding: clamp(22px, 4vw, 55px) 0 30px;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    cursor: grab;
+}
+.has-carousel .profile-cards:focus-visible { outline-offset: -5px; }
+.has-carousel .profile-cards[data-dragging] { cursor: grabbing; }
+.has-carousel .profile-card {
+    grid-area: 1 / 1;
+    justify-self: center;
+    width: var(--carousel-card);
+    min-height: 205px;
+    background: var(--glass), linear-gradient(153deg, var(--jet-black), var(--coffee-bean));
+}
+.carousel-controls {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 3px 12px 18px;
+}
+.carousel-controls button {
+    min-width: 40px;
+    min-height: 38px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: var(--glass);
+    color: var(--accent);
+}
+.carousel-controls button:hover { border-color: var(--accent); }
+.carousel-controls button:disabled { opacity: .55; cursor: default; }
+.carousel-count { min-width: 4ch; text-align: center; color: var(--muted); }
 .profile-card, .profile-path {
     min-width: 0;
     padding: clamp(15px, 2.1vw, 31px);

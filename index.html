@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
     <script src="sculpture.js" defer></script>
+    <script src="carousel.js" defer></script>
 </head>
 <body id="top">
     <a class="skip-link" href="#hero">Skip to content</a>
@@ -129,31 +130,40 @@
 
                 <section class="profile-section" id="skills" aria-labelledby="skills-title">
                     <h3 id="skills-title" data-reveal>Technical stack<span class="accent">.</span></h3>
-                    <div class="profile-cards">
-                        <article class="profile-card" data-reveal>
-                            <h4>Languages &amp; web</h4>
-                            <ul class="tag-list mono">
-                                <li>Python</li><li>C++</li><li>Java</li><li>JavaScript</li><li>React</li><li>HTML</li><li>CSS</li><li>SQL</li>
-                            </ul>
-                        </article>
-                        <article class="profile-card" data-reveal>
-                            <h4>AI &amp; data</h4>
-                            <ul class="tag-list mono">
-                                <li>scikit-learn</li><li>Data science</li><li>Deep learning</li><li>Computer vision</li><li>NLP</li>
-                            </ul>
-                        </article>
-                        <article class="profile-card" data-reveal>
-                            <h4>Tools &amp; systems</h4>
-                            <ul class="tag-list mono">
-                                <li>Linux</li><li>Arch Linux</li><li>Ubuntu</li><li>Git &amp; GitHub</li><li>PostgreSQL</li><li>Tkinter</li><li>VS Code</li>
-                            </ul>
-                        </article>
-                        <article class="profile-card" data-reveal>
-                            <h4>Core concepts</h4>
-                            <ul class="tag-list mono">
-                                <li>Data structures</li><li>Algorithms</li><li>OOP</li><li>System optimization</li><li>Competitive programming</li>
-                            </ul>
-                        </article>
+                    <div class="profile-carousel" data-reveal role="group" aria-label="Technical stack carousel">
+                        <div class="profile-cards">
+                            <article class="profile-card">
+                                <h4>Languages &amp; web</h4>
+                                <ul class="tag-list mono">
+                                    <li>Python</li><li>C++</li><li>Java</li><li>JavaScript</li><li>React</li><li>HTML</li><li>CSS</li><li>SQL</li>
+                                </ul>
+                            </article>
+                            <article class="profile-card">
+                                <h4>AI &amp; data</h4>
+                                <ul class="tag-list mono">
+                                    <li>scikit-learn</li><li>Data science</li><li>Deep learning</li><li>Computer vision</li><li>NLP</li>
+                                </ul>
+                            </article>
+                            <article class="profile-card">
+                                <h4>Tools &amp; systems</h4>
+                                <ul class="tag-list mono">
+                                    <li>Linux</li><li>Arch Linux</li><li>Ubuntu</li><li>Git &amp; GitHub</li><li>PostgreSQL</li><li>Tkinter</li><li>VS Code</li>
+                                </ul>
+                            </article>
+                            <article class="profile-card">
+                                <h4>Core concepts</h4>
+                                <ul class="tag-list mono">
+                                    <li>Data structures</li><li>Algorithms</li><li>OOP</li><li>System optimization</li><li>Competitive programming</li>
+                                </ul>
+                            </article>
+                        </div>
+                        <div class="carousel-controls" hidden>
+                            <button type="button" data-carousel-step="-1" aria-label="Previous card">←</button>
+                            <span class="carousel-count mono" aria-hidden="true"></span>
+                            <button type="button" data-carousel-step="1" aria-label="Next card">→</button>
+                            <button class="carousel-play" type="button">Pause</button>
+                        </div>
+                        <span class="carousel-status sr-only" role="status"></span>
                     </div>
                 </section>
 
@@ -190,23 +200,32 @@
 
                 <section class="profile-section" id="interests" aria-labelledby="interests-title">
                     <h3 id="interests-title" data-reveal>Interests &amp; goals<span class="accent">.</span></h3>
-                    <div class="profile-cards">
-                        <article class="profile-card" data-reveal>
-                            <h4>Applied machine learning</h4>
-                            <p>I’m building my skills in data science and ML through projects that use real-world data and put the results in a usable interface.</p>
-                        </article>
-                        <article class="profile-card" data-reveal>
-                            <h4>GATE preparation</h4>
-                            <p>I’m preparing for GATE to deepen my understanding of computer science fundamentals.</p>
-                        </article>
-                        <article class="profile-card" data-reveal>
-                            <h4>Open source &amp; Linux</h4>
-                            <p>I enjoy working with Arch and Ubuntu, tuning my development environment, and building small utilities for everyday tasks.</p>
-                        </article>
-                        <article class="profile-card" data-reveal>
-                            <h4>Competitive programming</h4>
-                            <p>I practice data structures and algorithmic problem-solving on LeetCode and Codeforces.</p>
-                        </article>
+                    <div class="profile-carousel" data-reveal role="group" aria-label="Interests and goals carousel">
+                        <div class="profile-cards">
+                            <article class="profile-card">
+                                <h4>Applied machine learning</h4>
+                                <p>I’m building my skills in data science and ML through projects that use real-world data and put the results in a usable interface.</p>
+                            </article>
+                            <article class="profile-card">
+                                <h4>GATE preparation</h4>
+                                <p>I’m preparing for GATE to deepen my understanding of computer science fundamentals.</p>
+                            </article>
+                            <article class="profile-card">
+                                <h4>Open source &amp; Linux</h4>
+                                <p>I enjoy working with Arch and Ubuntu, tuning my development environment, and building small utilities for everyday tasks.</p>
+                            </article>
+                            <article class="profile-card">
+                                <h4>Competitive programming</h4>
+                                <p>I practice data structures and algorithmic problem-solving on LeetCode and Codeforces.</p>
+                            </article>
+                        </div>
+                        <div class="carousel-controls" hidden>
+                            <button type="button" data-carousel-step="-1" aria-label="Previous card">←</button>
+                            <span class="carousel-count mono" aria-hidden="true"></span>
+                            <button type="button" data-carousel-step="1" aria-label="Next card">→</button>
+                            <button class="carousel-play" type="button">Pause</button>
+                        </div>
+                        <span class="carousel-status sr-only" role="status"></span>
                     </div>
                 </section>
             </div>
