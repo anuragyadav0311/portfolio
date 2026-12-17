@@ -73,13 +73,79 @@
         ], { delay: pickup + carry, duration: 240 });
     }
 
+    function ripple() {
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        const width = veil.clientWidth;
+        const height = veil.clientHeight;
+        const ratio = Math.min(devicePixelRatio, 1.5);
+        canvas.width = width * ratio;
+        canvas.height = height * ratio;
+        veil.append(canvas);
+        ctx.scale(ratio, ratio);
+        ctx.translate(width / 2, height / 2);
+        const extent = Math.hypot(width, height) / 2;
+        const ink = getComputedStyle(veil).getPropertyValue("--ink");
+        const start = performance.now();
+
+        // Counter-rotating waves give the leading edge and its echoes different shapes.
+        function contour(radius, phase) {
+            const path = new Path2D();
+            const amplitude = Math.min(radius * .13, Math.min(width, height) * .07);
+            for (let i = 0; i < 240; i++) {
+                const angle = i * Math.PI / 120;
+                const bend = .75 * Math.sin(5 * angle + phase)
+                    + .45 * Math.sin(8 * angle - phase * .8)
+                    + .35 * Math.sin(3 * angle - phase * .5);
+                const r = radius + amplitude * bend;
+                path.lineTo(r * Math.cos(angle), r * Math.sin(angle));
+            }
+            path.closePath();
+            return path;
+        }
+
+        function draw(now) {
+            const t = Math.max(0, (now - start) / waveTime);
+            if (t >= 1) {
+                canvas.remove();
+                return;
+            }
+            const radius = extent * 1.26 * t;
+            const phase = t * Math.PI * 2;
+            const front = contour(radius, phase);
+            const cover = new Path2D(front);
+            cover.rect(-width / 2, -height / 2, width, height);
+            ctx.clearRect(-width / 2, -height / 2, width, height);
+            ctx.fillStyle = ink;
+            ctx.fill(cover, "evenodd");
+
+            ctx.save();
+            ctx.globalAlpha = Math.min(1, t * 10, (1 - t) * 8);
+            ctx.shadowColor = "#f1c586";
+            ctx.shadowBlur = 22 * ratio;
+            ctx.strokeStyle = "#f1c58645";
+            ctx.lineWidth = 9;
+            ctx.stroke(front);
+            ctx.shadowBlur = 0;
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = "#ffebbd";
+            ctx.stroke(front);
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = "#ffe6b982";
+            ctx.stroke(contour(radius * .93, phase - .55));
+            ctx.strokeStyle = "#f1c5864d";
+            ctx.stroke(contour(radius * .84, phase - 1.1));
+            ctx.restore();
+            frame = requestAnimationFrame(draw);
+        }
+        draw(start);
+    }
+
     function reveal() {
         veil.querySelector(".lattice-loader").remove();
         veil.classList.add("is-opening");
-        animate(veil, [
-            { "--wave-radius": "-7%" },
-            { "--wave-radius": "130%" },
-        ], { duration: waveTime, easing: "cubic-bezier(.32,.06,.3,1)", fill: "forwards" });
+        ripple();
 
         const pieces = [
             ".hero-inset", ".hero-name", ".hero-surname", ".hero-copy .eyebrow",
