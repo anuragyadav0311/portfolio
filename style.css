@@ -883,11 +883,24 @@ main [id], #contact { scroll-margin-top: calc(var(--header-height) + 12px); }
 .more-work .arrow { justify-self: end; color: var(--accent); }
 
 .about {
+    isolation: isolate;
     background:
         radial-gradient(circle, #dacab612 1px, transparent 1px) center / 30px 30px,
         radial-gradient(ellipse at 93% 8%, var(--brown-bark)62, transparent 37%),
         radial-gradient(ellipse at 0% 82%, var(--coffee-bean)b8, transparent 57%),
         linear-gradient(154deg, var(--jet-black), var(--ink) 53%, var(--mahogany));
+}
+.ghost-cursor {
+    position: fixed;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+@media (prefers-reduced-motion: reduce) {
+    .ghost-cursor { display: none; }
 }
 .about-grid {
     display: grid;

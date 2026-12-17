@@ -17,7 +17,7 @@ for (const carousel of document.querySelectorAll(".profile-carousel")) {
     let hovered = false;
 
     const cardAngle = .73;
-    const autoplayRadiansPerSecond = 25 * Math.PI / 180;
+    const autoplayRadiansPerSecond = 18 * Math.PI / 180;
     const wrap = (value) => ((value % cards.length) + cards.length) % cards.length;
     const nearest = (index) => wrap(index - position + cards.length / 2) - cards.length / 2;
 
