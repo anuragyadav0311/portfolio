@@ -13,6 +13,9 @@ for (const carousel of document.querySelectorAll(".profile-carousel")) {
     let lastFrame = 0;
     let drag = null;
     let suppressClick = false;
+    let autoplayTimer = 0;
+    let inView = false;
+    let hovered = false;
 
     const wrap = (value) => ((value % cards.length) + cards.length) % cards.length;
     const nearest = (index) => wrap(index - position + cards.length / 2) - cards.length / 2;
@@ -58,16 +61,26 @@ for (const carousel of document.querySelectorAll(".profile-carousel")) {
         if (!frame) lastFrame = 0;
     }
 
-    function select(index) {
+    function scheduleAutoplay() {
+        clearTimeout(autoplayTimer);
+        if (!inView || hovered || drag || document.hidden || reducedMotion.matches
+            || carousel.contains(document.activeElement)) return;
+        autoplayTimer = setTimeout(() => select(Math.round(target ?? position) + 1, false), 4500);
+    }
+
+    function select(index, announce = true) {
         const cardIndex = wrap(index);
         target = position + nearest(index);
-        status.textContent = `${cards[cardIndex].querySelector("h4").textContent}, ${cardIndex + 1} of ${cards.length}`;
+        if (announce) {
+            status.textContent = `${cards[cardIndex].querySelector("h4").textContent}, ${cardIndex + 1} of ${cards.length}`;
+        }
         if (reducedMotion.matches) {
             position = cardIndex;
             target = null;
             paint();
         }
         wake();
+        scheduleAutoplay();
     }
 
     controls.addEventListener("click", (event) => {
@@ -81,13 +94,33 @@ for (const carousel of document.querySelectorAll(".profile-carousel")) {
         select(Math.round(target ?? position) + (event.key === "ArrowRight" ? 1 : -1));
     });
     track.addEventListener("pointerleave", () => {
-        if (drag && !drag.moved) drag = null;
+        if (drag && !drag.moved) {
+            drag = null;
+            scheduleAutoplay();
+        }
     });
+    carousel.addEventListener("pointerenter", (event) => {
+        hovered = event.pointerType === "mouse";
+        scheduleAutoplay();
+    });
+    carousel.addEventListener("pointerleave", () => {
+        hovered = false;
+        scheduleAutoplay();
+    });
+    carousel.addEventListener("focusin", scheduleAutoplay);
+    carousel.addEventListener("focusout", () => queueMicrotask(scheduleAutoplay));
+    document.addEventListener("visibilitychange", scheduleAutoplay);
+    reducedMotion.addEventListener("change", scheduleAutoplay);
+    new IntersectionObserver(([entry]) => {
+        inView = entry.intersectionRatio >= .25;
+        scheduleAutoplay();
+    }, { threshold: .25 }).observe(carousel);
 
     track.addEventListener("pointerdown", (event) => {
         if (!event.isPrimary || event.button !== 0) return;
         suppressClick = false;
         drag = { id: event.pointerId, start: event.clientX, x: event.clientX, time: event.timeStamp, velocity: 0, moved: false };
+        scheduleAutoplay();
     });
     track.addEventListener("pointermove", (event) => {
         if (event.pointerId !== drag?.id) return;
@@ -117,6 +150,7 @@ for (const carousel of document.querySelectorAll(".profile-carousel")) {
         drag = null;
         track.removeAttribute("data-dragging");
         if (suppressClick) select(Math.round(position + momentum));
+        else scheduleAutoplay();
     }
     track.addEventListener("pointerup", finishDrag);
     track.addEventListener("pointercancel", finishDrag);

@@ -21,7 +21,7 @@ Open [localhost:8000](http://localhost:8000).
 - `index.html` contains the portfolio copy, project links, and case studies.
 - `style.css` defines the Velvet Chocolate Delight palette and scroll-linked visuals. `script.js` adds section reveals, 3D project hover effects, reel controls, project dialogs, and an India time display.
 - `sculpture.js` renders the hero’s chrome sculpture in WebGL. It rotates by dragging, with the arrow keys, or with the controls beside it.
-- `carousel.js` rotates the technical stack and interests in 3D with drag and arrow-key navigation.
+- `carousel.js` rotates the technical stack and interests in 3D. Autoplay pauses on hover and keyboard focus. Drag and arrow-key navigation remain available with reduced motion.
 - `assets/media/` contains the optimized portrait poster, silent reel, about photo, and a generated chrome sculpture used in the hero.
 - `assets/fonts/` contains subsets of the IBM Plex fonts and their license.
 
