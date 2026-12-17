@@ -131,23 +131,9 @@ main [id], #contact { scroll-margin-top: calc(var(--header-height) + 12px); }
     transition: opacity 90ms linear;
 }
 .intro-timer { font-family: var(--mono); opacity: .65; }
-.intro-skip {
-    position: absolute;
-    bottom: max(16px, env(safe-area-inset-bottom));
-    right: var(--gutter);
-    min-height: 44px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    font-size: .85rem;
-}
-.intro-skip .arrow { color: var(--accent); margin-left: 5px; }
-.intro-skip:hover { color: var(--paper); }
 
 .intro-veil.is-opening { background: transparent; }
 .intro-veil canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.is-opening + .intro-skip { display: none; }
 .swarm-cursor {
     position: absolute;
     top: -2px;

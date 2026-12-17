@@ -195,7 +195,6 @@
     intro.focus();
     const start = performance.now();
     const failsafe = setTimeout(finish, 8000);
-    intro.querySelector("button").addEventListener("click", finish, { signal });
     intro.addEventListener("cancel", finish, { signal });
     motion.addEventListener("change", finish, { signal });
     window.addEventListener("pagehide", finish, { signal });
