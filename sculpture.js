@@ -34,16 +34,16 @@
             vec3 reflected = reflect(-viewDirection, normalDirection);
             float rim = pow(1.0 - max(dot(viewDirection, normalDirection), 0.0), 3.0);
             float horizon = smoothstep(-0.16, -0.03, reflected.y);
-            vec3 floorColor = mix(vec3(0.06, 0.09, 0.18), vec3(0.29, 0.15, 0.39), 0.5 + 0.5 * reflected.x);
-            vec3 skyColor = mix(vec3(0.22, 0.44, 0.51), vec3(0.60, 0.67, 0.81), smoothstep(0.02, 0.93, reflected.y));
+            vec3 floorColor = mix(vec3(0.16, 0.052, 0.027), vec3(0.40, 0.17, 0.095), 0.5 + 0.5 * reflected.x);
+            vec3 skyColor = mix(vec3(0.46, 0.26, 0.16), vec3(0.88, 0.68, 0.50), smoothstep(0.02, 0.93, reflected.y));
             vec3 chrome = mix(floorColor, skyColor, horizon);
 
             float strip = 1.0 - smoothstep(0.035, 0.13, abs(reflected.y + 0.10 - reflected.x * 0.29));
             float key = pow(max(dot(reflected, normalize(vec3(-0.52, 0.58, 0.66))), 0.0), 20.0);
             float fill = pow(max(dot(reflected, normalize(vec3(0.76, 0.06, 0.65))), 0.0), 10.0);
-            chrome += strip * vec3(0.71, 0.79, 0.88);
-            chrome += key * vec3(0.93, 1.0, 0.97) + fill * vec3(0.30, 0.57, 0.52);
-            chrome += rim * mix(vec3(0.23, 0.54, 0.51), vec3(0.62, 0.28, 0.66), smoothstep(-0.9, 0.9, reflected.x));
+            chrome += strip * vec3(0.86, 0.64, 0.42);
+            chrome += key * vec3(1.0, 0.86, 0.69) + fill * vec3(0.63, 0.34, 0.18);
+            chrome += rim * mix(vec3(0.60, 0.33, 0.17), vec3(0.72, 0.27, 0.13), smoothstep(-0.9, 0.9, reflected.x));
 
             gl_FragColor = vec4(min(chrome, vec3(1.0)), 1.0);
         }
