@@ -7,7 +7,7 @@
     const timer = intro.querySelector(".intro-timer");
     const cells = intro.querySelectorAll(".lattice i");
     const orbit = [0, 1, 2, 5, 8, 7, 6, 3];
-    const loadingTime = 3800;
+    const loadingTime = 2500;
     const waveTime = 850;
     const animations = [];
     const events = new AbortController();
