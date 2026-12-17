@@ -220,7 +220,9 @@ main [id], #contact { scroll-margin-top: calc(var(--header-height) + 12px); }
     z-index: 1;
     width: 100%;
     text-align: center;
+    pointer-events: none;
 }
+.hero-copy :is(p, h1, a) { pointer-events: auto; }
 
 .hero-copy .eyebrow {
     width: fit-content;
@@ -294,7 +296,7 @@ main [id], #contact { scroll-margin-top: calc(var(--header-height) + 12px); }
     margin-top: 23px;
 }
 
-.chrome-orbit, .hero-terminal {
+.hero-sculpture, .hero-terminal {
     position: absolute;
     pointer-events: none;
     user-select: none;
@@ -302,14 +304,69 @@ main [id], #contact { scroll-margin-top: calc(var(--header-height) + 12px); }
     transition: translate .65s var(--ease);
 }
 
-.chrome-orbit {
+.hero-sculpture {
     width: clamp(180px, 27vw, 395px);
-    height: auto;
     top: -3%;
     right: 0;
+}
+.hero-sculpture[data-live] { top: 0; }
+.sculpture-view {
+    position: relative;
+    aspect-ratio: 1;
+}
+.chrome-orbit, .sculpture-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+.chrome-orbit {
     rotate: -11deg;
     filter: drop-shadow(0 18px 30px #130a2fa0);
 }
+.sculpture-canvas { visibility: hidden; filter: drop-shadow(0 17px 18px #071624ab); }
+[data-live] .sculpture-canvas { visibility: visible; }
+[data-live] .chrome-orbit { visibility: hidden; }
+[data-live] .sculpture-view {
+    border-radius: 26%;
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+    pointer-events: auto;
+}
+.sculpture-view[data-dragging] { cursor: grabbing; }
+.sculpture-tools {
+    position: absolute;
+    z-index: 1;
+    top: 12%;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 3px 4px 3px 11px;
+    border: 1px solid #b5d9db77;
+    border-radius: 99px;
+    background: #162937e8;
+    box-shadow: 0 7px 20px #0b172969;
+    color: var(--paper);
+    font-size: .63rem;
+    pointer-events: auto;
+}
+.sculpture-buttons { display: flex; align-items: center; gap: 2px; }
+.sculpture-buttons button {
+    display: grid;
+    place-items: center;
+    width: 31px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: #abded818;
+    color: var(--accent);
+    font: 1.05rem/1 system-ui, sans-serif;
+}
+.sculpture-buttons button:hover { border-color: var(--accent); }
 
 .hero-terminal {
     width: clamp(105px, 15.8vw, 220px);
@@ -550,7 +607,29 @@ main [id], #contact { scroll-margin-top: calc(var(--header-height) + 12px); }
     min-height: clamp(300px, 31vw, 470px);
     border: 1px solid #c5dfec40;
     border-radius: 18px;
+    perspective: 780px;
 }
+.art-stage {
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    width: 100%;
+    min-width: 0;
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transform-style: preserve-3d;
+    transition: transform .3s var(--ease);
+}
+.art-stage > * { translate: 0 0 24px; }
+.project-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: radial-gradient(ellipse at var(--art-x, 50%) var(--art-y, 50%), #d9ffff42, transparent 49%);
+    pointer-events: none;
+    transition: opacity .3s var(--ease);
+}
+.project-art[data-tilting]::after { opacity: 1; }
 .art-grid {
     position: absolute;
     z-index: -1;
@@ -1061,7 +1140,17 @@ body:has(.case-dialog[open]) { overflow: hidden; }
     .hero-atmosphere::before { inset: 9% -20% 11%; rotate: -13deg; }
     .hero-atmosphere::after { inset: 18% -21% 18%; rotate: 13deg; }
     .hero-atmosphere i:nth-child(1) { left: 17%; top: 13%; }
-    .chrome-orbit { width: clamp(148px, 39vw, 207px); top: 0; right: -8px; }
+    .hero-sculpture { width: clamp(148px, 41vw, 207px); top: 0; right: -8px; }
+    .sculpture-tools {
+        top: 15%;
+        right: 88%;
+        gap: 4px;
+        padding: 3px;
+        flex-direction: column;
+        border-radius: 14px;
+        font-size: .56rem;
+    }
+    .sculpture-buttons button { width: 30px; height: 30px; }
     .hero-terminal { width: clamp(100px, 28vw, 142px); bottom: 11%; left: 1%; }
     .hero-copy .eyebrow { font-size: .65rem; }
     .hero h1 {
@@ -1106,4 +1195,6 @@ body:has(.case-dialog[open]) { overflow: hidden; }
         animation: none !important;
         transition: none !important;
     }
+    .art-stage { transform: none; }
+    .project-art[data-tilting]::after { opacity: 0; }
 }

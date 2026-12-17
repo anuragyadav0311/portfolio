@@ -19,7 +19,8 @@ Open [localhost:8000](http://localhost:8000).
 ## Site files
 
 - `index.html` contains the portfolio copy, project links, and case studies.
-- `style.css` defines the teal-to-violet palette and scroll-linked visuals. `script.js` adds section reveals, pointer effects, reel controls, project dialogs, and an India time display.
+- `style.css` defines the teal-to-violet palette and scroll-linked visuals. `script.js` adds section reveals, 3D project hover effects, reel controls, project dialogs, and an India time display.
+- `sculpture.js` renders the hero’s chrome sculpture in WebGL. It rotates by dragging, with the arrow keys, or with the controls beside it.
 - `assets/media/` contains the optimized portrait poster, silent reel, about photo, and a generated chrome sculpture used in the hero.
 - `assets/fonts/` contains subsets of the IBM Plex fonts and their license.
 
@@ -27,7 +28,7 @@ The poster is available without JavaScript. The reel has manual playback and sho
 
 ## Hero artwork
 
-The [chrome sculpture](assets/media/chrome-orbit.webp) was created with built-in image generation from this prompt.
+The live sculpture is drawn from a procedural mesh. The [still image](assets/media/chrome-orbit.webp) appears when WebGL is unavailable and was created with built-in image generation from this prompt.
 
 > Use case: stylized-concept. Create one isolated surreal Y2K sculpture for a website hero on a genuinely transparent background. A single continuous, large, beautifully hand-shaped liquid-chrome orbital knot, like a hollow orbital ring with a twisted four-point star crossing through it and a central opening. Sweeping asymmetric 3D shape, reflective polished silver, thin clear glass fins folded into the chrome, refracted cyan, lavender and hot lilac edges, deep indigo reflections, white specular highlights and dark negative spaces. A glossy tactile early-2000s futurist product render, with contemporary editorial restraint. Strong silhouette and mostly hollow center, so it can overlap a corner of a real portrait without covering the face. Square view, entire single object fully in frame with neat tight margins. Clean isolated alpha, no background plate, no floor or shadow on a floor, no text, no typography, no symbols or branding.
 

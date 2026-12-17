@@ -3,7 +3,7 @@ function setupDesignMotion() {
     const hero = document.querySelector(".hero");
 
     hero.addEventListener("pointermove", (event) => {
-        if (reducedMotion.matches || event.pointerType !== "mouse") return;
+        if (reducedMotion.matches || event.pointerType !== "mouse" || event.target.closest(".hero-sculpture")) return;
         const bounds = hero.getBoundingClientRect();
         const x = (event.clientX - bounds.left) / bounds.width;
         const y = (event.clientY - bounds.top) / bounds.height;
@@ -17,6 +17,26 @@ function setupDesignMotion() {
             hero.style.removeProperty(property);
         }
     });
+
+    for (const artwork of document.querySelectorAll(".project-art")) {
+        artwork.addEventListener("pointermove", (event) => {
+            if (reducedMotion.matches || event.pointerType !== "mouse") return;
+            const bounds = artwork.getBoundingClientRect();
+            const x = (event.clientX - bounds.left) / bounds.width;
+            const y = (event.clientY - bounds.top) / bounds.height;
+            artwork.style.setProperty("--tilt-x", `${(.5 - y) * 13}deg`);
+            artwork.style.setProperty("--tilt-y", `${(x - .5) * 15}deg`);
+            artwork.style.setProperty("--art-x", `${x * 100}%`);
+            artwork.style.setProperty("--art-y", `${y * 100}%`);
+            artwork.setAttribute("data-tilting", "");
+        });
+        artwork.addEventListener("pointerleave", () => {
+            for (const property of ["--tilt-x", "--tilt-y", "--art-x", "--art-y"]) {
+                artwork.style.removeProperty(property);
+            }
+            artwork.removeAttribute("data-tilting");
+        });
+    }
 
     if (typeof IntersectionObserver !== "function") return;
     const observer = new IntersectionObserver((entries) => {
