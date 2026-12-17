@@ -24,6 +24,7 @@ Open [localhost:8000](http://localhost:8000).
 - `sculpture.js` renders the hero’s chrome sculpture in WebGL. It rotates by dragging, with the arrow keys, or with the controls beside it.
 - `carousel.js` rotates the technical stack and interests at 12° per second while in view. Autoplay pauses on hover, focus, and drag. Drag and arrow-key navigation remain available with reduced motion.
 - `focus-lens.js` adds a 200px magnifier with soft edges and 2.4× zoom to About Me on mouse input. Reduced motion disables the lens.
+- `grid-scan.js` draws the perspective grid behind Let’s Talk. The scan runs for 2.4 seconds and rests for 1.6 seconds. Moving the pointer shifts the perspective, and clicking or tapping the background sends out a ripple. It pauses offscreen and stays still with reduced motion.
 - `assets/media/` contains the optimized portrait poster, silent reel, about photo, and a generated chrome sculpture used in the hero.
 - `assets/fonts/` contains subsets of the IBM Plex fonts and their license.
 
