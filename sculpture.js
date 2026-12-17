@@ -167,6 +167,7 @@
     const sculpture = document.querySelector(".hero-sculpture");
     const surface = sculpture.querySelector(".sculpture-view");
     const canvas = sculpture.querySelector("canvas");
+    const hero = sculpture.closest(".hero");
     const tools = sculpture.querySelector(".sculpture-tools");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const initial = { pitch: .42, yaw: -.26 };
@@ -184,7 +185,8 @@
             const amount = steady || reducedMotion.matches ? 1 : .23;
             current.pitch += (target.pitch - current.pitch) * amount;
             current.yaw += (target.yaw - current.yaw) * amount;
-            draw(current.pitch, current.yaw);
+            const progress = reducedMotion.matches ? 0 : Math.min(1, Math.max(0, scrollY / hero.offsetHeight));
+            draw(current.pitch - progress * .35, current.yaw + progress * 1.45);
             if (amount !== 1) refresh();
         });
     }
@@ -260,6 +262,9 @@
     });
 
     new ResizeObserver(refresh).observe(canvas);
+    window.addEventListener("scroll", () => {
+        if (!reducedMotion.matches && scrollY < hero.offsetHeight + hero.offsetTop) refresh();
+    }, { passive: true });
     reducedMotion.addEventListener("change", refresh);
     canvas.addEventListener("webglcontextlost", (event) => {
         event.preventDefault();

@@ -24,7 +24,7 @@ Open [localhost:8000](http://localhost:8000).
 - `assets/media/` contains the optimized portrait poster, silent reel, about photo, and a generated chrome sculpture used in the hero.
 - `assets/fonts/` contains subsets of the IBM Plex fonts and their license.
 
-The poster is available without JavaScript. The reel has manual playback and shot controls, respects the system’s reduced-motion setting, and pauses offscreen. The project cards link directly to GitHub when JavaScript is disabled.
+The poster is available without JavaScript. The four-shot portrait reel has manual playback, a selectable perspective filmstrip, and previous/next controls. It respects the system’s reduced-motion setting and pauses offscreen. The sculpture turns on scroll, and project visuals reveal as they enter the viewport. The project cards link directly to GitHub when JavaScript is disabled.
 
 ## Hero artwork
 

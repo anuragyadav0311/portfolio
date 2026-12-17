@@ -106,12 +106,19 @@ function setupPortraitReel() {
         syncPlayback();
     });
 
+    function seekShot(index) {
+        loadVideo();
+        video.currentTime = Number(shots[index].dataset.start);
+        setShot(index);
+        syncPlayback();
+    }
+
     for (const [index, shot] of shots.entries()) {
-        shot.addEventListener("click", () => {
-            loadVideo();
-            video.currentTime = Number(shot.dataset.start);
-            setShot(index);
-            syncPlayback();
+        shot.addEventListener("click", () => seekShot(index));
+    }
+    for (const button of controls.querySelectorAll("[data-step]")) {
+        button.addEventListener("click", () => {
+            seekShot((selectedShot + Number(button.dataset.step) + shots.length) % shots.length);
         });
     }
 
