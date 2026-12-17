@@ -19,6 +19,7 @@ Open [localhost:8000](http://localhost:8000).
 ## Site files
 
 - `index.html` contains the portfolio copy, project links, and case studies.
+- `intro.js` runs a 3.8-second lattice loader, a circular wave, and a cursor swarm that assembles the hero. Escape or scrolling skips the sequence. Direct section links and reduced motion bypass it.
 - `style.css` defines the Velvet Chocolate Delight palette and scroll-linked visuals. `script.js` adds section reveals, 3D project hover effects, reel controls, project dialogs, and an India time display.
 - `sculpture.js` renders the hero’s chrome sculpture in WebGL. It rotates by dragging, with the arrow keys, or with the controls beside it.
 - `carousel.js` rotates the technical stack and interests at 12° per second while in view. Autoplay pauses on hover, focus, and drag. Drag and arrow-key navigation remain available with reduced motion.
