@@ -1,6 +1,6 @@
 # Anurag Yadav’s portfolio
 
-A static portfolio for applied machine learning, full-stack projects, and Linux tools. The home page opens with a Y2K-inspired collage, followed by a photo-led introduction, a short silent portrait reel, and three case studies. The résumé page links to the existing Google Drive copy.
+A static portfolio for applied machine learning, full-stack projects, and Linux tools. The home page opens with a Y2K-inspired collage, followed by a photo-led profile with a silent portrait reel, technical stack, education, experience, goals, and three project case studies. The résumé page links to the existing Google Drive copy.
 
 ## Preview locally
 
@@ -19,7 +19,7 @@ Open [localhost:8000](http://localhost:8000).
 ## Site files
 
 - `index.html` contains the portfolio copy, project links, and case studies.
-- `style.css` controls the layout and visual design. `script.js` adds scroll and pointer effects, reel controls, project dialogs, and an India time display.
+- `style.css` defines the teal-to-violet palette and scroll-linked visuals. `script.js` adds section reveals, pointer effects, reel controls, project dialogs, and an India time display.
 - `assets/media/` contains the optimized portrait poster, silent reel, about photo, and a generated chrome sculpture used in the hero.
 - `assets/fonts/` contains subsets of the IBM Plex fonts and their license.
 

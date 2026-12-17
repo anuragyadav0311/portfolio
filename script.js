@@ -18,18 +18,15 @@ function setupDesignMotion() {
         }
     });
 
+    if (typeof IntersectionObserver !== "function") return;
     const observer = new IntersectionObserver((entries) => {
         for (const entry of entries) {
             if (!entry.isIntersecting) continue;
             observer.unobserve(entry.target);
-            if (reducedMotion.matches) continue;
-            entry.target.animate([
-                { transform: "translateY(20px)", opacity: .55 },
-                { transform: "translateY(0)", opacity: 1 },
-            ], { duration: 620, easing: "cubic-bezier(.2, .75, .2, 1)" });
+            if (!reducedMotion.matches) entry.target.classList.add("is-revealing");
         }
-    }, { threshold: .12 });
-    for (const element of document.querySelectorAll(".section-heading, .project-link")) observer.observe(element);
+    }, { threshold: .08 });
+    for (const element of document.querySelectorAll("[data-reveal]")) observer.observe(element);
 }
 
 function setupPortraitReel() {
