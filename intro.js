@@ -1,7 +1,17 @@
 (() => {
     const intro = document.querySelector(".intro");
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    if (location.hash || motion.matches || !intro.showModal || !Element.prototype.animate) return;
+    const reloading = performance.getEntriesByType("navigation")[0]?.type === "reload";
+    if (!intro.showModal || !Element.prototype.animate) return;
+    if (!reloading && (location.hash || motion.matches)) return;
+
+    // Prevent a restored scroll position or anchor jump from skipping the intro.
+    const restoration = history.scrollRestoration;
+    if (reloading) {
+        history.scrollRestoration = "manual";
+        if (location.hash) history.replaceState(history.state, "", location.href.split("#")[0]);
+        window.scrollTo({ top: 0, behavior: "instant" });
+    }
 
     const veil = intro.querySelector(".intro-veil");
     const timer = intro.querySelector(".intro-timer");
@@ -17,6 +27,7 @@
 
     function finish() {
         events.abort();
+        if (reloading) history.scrollRestoration = restoration;
         cancelAnimationFrame(frame);
         clearTimeout(failsafe);
         for (const animation of animations) animation.cancel();
@@ -162,12 +173,13 @@
     function tick(now) {
         const elapsed = Math.max(0, now - start);
         if (elapsed >= loadingTime) {
-            reveal();
+            if (motion.matches) finish();
+            else reveal();
             return;
         }
 
         const step = Math.floor(elapsed / 90);
-        if (step !== lastStep) {
+        if (!motion.matches && step !== lastStep) {
             lastStep = step;
             orbit.forEach((cell, i) => {
                 const age = (step - i + orbit.length) % orbit.length;
@@ -188,6 +200,8 @@
     motion.addEventListener("change", finish, { signal });
     window.addEventListener("pagehide", finish, { signal });
     window.addEventListener("hashchange", finish, { signal });
-    window.addEventListener("scroll", finish, { signal, passive: true });
+    window.addEventListener("scroll", () => {
+        if (scrollY !== 0) finish();
+    }, { signal, passive: true });
     frame = requestAnimationFrame(tick);
 })();
