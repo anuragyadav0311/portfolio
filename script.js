@@ -1,3 +1,37 @@
+function setupDesignMotion() {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const hero = document.querySelector(".hero");
+
+    hero.addEventListener("pointermove", (event) => {
+        if (reducedMotion.matches || event.pointerType !== "mouse") return;
+        const bounds = hero.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width;
+        const y = (event.clientY - bounds.top) / bounds.height;
+        hero.style.setProperty("--light-x", `${x * 100}%`);
+        hero.style.setProperty("--light-y", `${y * 100}%`);
+        hero.style.setProperty("--float-x", `${(x - .5) * 32}px`);
+        hero.style.setProperty("--float-y", `${(y - .5) * 24}px`);
+    });
+    hero.addEventListener("pointerleave", () => {
+        for (const property of ["--light-x", "--light-y", "--float-x", "--float-y"]) {
+            hero.style.removeProperty(property);
+        }
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            observer.unobserve(entry.target);
+            if (reducedMotion.matches) continue;
+            entry.target.animate([
+                { transform: "translateY(20px)", opacity: .55 },
+                { transform: "translateY(0)", opacity: 1 },
+            ], { duration: 620, easing: "cubic-bezier(.2, .75, .2, 1)" });
+        }
+    }, { threshold: .12 });
+    for (const element of document.querySelectorAll(".section-heading, .project-link")) observer.observe(element);
+}
+
 function setupPortraitReel() {
     const reel = document.querySelector(".reel");
     const video = reel.querySelector("video");
@@ -139,6 +173,7 @@ function setupLocalTime() {
     setInterval(update, 15_000);
 }
 
+setupDesignMotion();
 setupPortraitReel();
 setupCaseStudies();
 setupLocalTime();

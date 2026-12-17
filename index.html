@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#11120f">
+    <meta name="theme-color" content="#100b22">
     <meta name="description" content="Anurag Yadav builds applied machine learning projects, full-stack applications, and tools for Linux. Explore his selected work.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Anurag Yadav — AI/ML & Software Developer">
@@ -20,8 +20,8 @@
         <div class="shell header-inner">
             <a class="brand" href="#top" aria-label="Anurag Yadav, home">ay<span>.</span></a>
             <nav class="site-nav" aria-label="Main navigation">
-                <a href="#projects">Work</a>
                 <a href="#about">About</a>
+                <a href="#projects">Work</a>
                 <a href="#contact">Contact</a>
             </nav>
             <a class="resume-link" href="resume.html">Résumé <span class="arrow" aria-hidden="true">↗</span></a>
@@ -29,40 +29,91 @@
     </header>
 
     <main>
-        <section class="hero shell" id="hero" aria-labelledby="hero-title">
-            <div class="hero-copy">
-                <p class="eyebrow"><span class="accent-line" aria-hidden="true"></span> AI/ML &amp; software developer</p>
-                <h1 id="hero-title">Anurag<br>Yadav<span class="accent">.</span></h1>
-                <p class="hero-summary">I build applied machine learning projects, full-stack apps, and tools for Linux.</p>
-                <a class="button button-accent" href="#projects">Explore work <span class="arrow" aria-hidden="true">↘</span></a>
-            </div>
-
-            <figure class="reel">
-                <div class="reel-media">
-                    <img class="reel-poster" src="assets/media/portrait.webp" width="900" height="900" alt="Anurag Yadav looking off camera under warm lights">
-                    <video class="reel-video" data-src="assets/media/portrait-reel.mp4" width="800" height="800" muted loop playsinline preload="none" aria-hidden="true"></video>
-                    <div class="reel-crop" aria-hidden="true"></div>
-                    <span class="reel-label mono"><span class="reel-dot" aria-hidden="true"></span> Portrait reel</span>
-                </div>
-                <figcaption class="reel-caption">
-                    <span class="reel-caption-name mono">Anurag Yadav <span>/</span> India</span>
-                    <div class="reel-controls" hidden>
-                        <span class="reel-count mono" aria-hidden="true">01 / 03</span>
-                        <div class="reel-frames" role="group" aria-label="Choose a shot">
-                            <button type="button" data-start="0" aria-label="Shot 1, night portrait" aria-current="true"></button>
-                            <button type="button" data-start="5" aria-label="Shot 2, courtyard portrait"></button>
-                            <button type="button" data-start="10" aria-label="Shot 3, black and white portrait"></button>
-                        </div>
-                        <button class="reel-toggle" type="button" aria-label="Play portrait reel" title="Play portrait reel">
-                            <span class="playback-icon" aria-hidden="true"></span>
-                        </button>
+        <section class="hero" id="hero" aria-labelledby="hero-title">
+            <div class="hero-atmosphere" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="shell hero-stage">
+                <img class="chrome-orbit" src="assets/media/chrome-orbit.webp" width="680" height="680" alt="" fetchpriority="low">
+                <div class="hero-terminal" aria-hidden="true">
+                    <div class="terminal-screen">
+                        <span class="terminal-prompt">›_</span>
+                        <i></i><i></i><i></i>
                     </div>
-                </figcaption>
-            </figure>
+                    <div class="terminal-keys"></div>
+                </div>
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="accent-line" aria-hidden="true"></span> AI/ML &amp; software developer</p>
+                    <h1 id="hero-title">
+                        <span class="hero-name">Anurag</span>
+                        <span class="hero-inset" aria-hidden="true"><img src="assets/media/portrait.webp" width="900" height="900" alt=""></span>
+                        <span class="hero-name hero-surname">Yadav<span class="hero-period">.</span></span>
+                    </h1>
+                    <p class="hero-summary">I build machine learning projects, full-stack apps, and tools for Linux.</p>
+                    <div class="hero-actions">
+                        <a class="button button-accent" href="#about">Meet Anurag <span class="arrow" aria-hidden="true">↓</span></a>
+                        <a class="button button-outline" href="#projects">Explore work <span class="arrow" aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
 
-            <div class="hero-footer mono">
-                <span>Portfolio <span class="muted">/</span> 2026</span>
-                <a href="#projects">Scroll to explore <span class="arrow accent" aria-hidden="true">↓</span></a>
+                <div class="hero-footer mono">
+                    <span>Portfolio <span class="muted">/</span> 2026</span>
+                    <span>India<span data-clock></span></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="about shell section-pad" id="about" aria-labelledby="about-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow"><span class="accent-line" aria-hidden="true"></span> Profile</p>
+                    <h2 id="about-title">About me<span class="accent">.</span></h2>
+                </div>
+            </div>
+            <div class="about-grid">
+                <div>
+                    <p class="about-intro">I’m Anurag, a computer science student who likes taking a model all the way from an experiment to an app someone can use.</p>
+                    <p class="about-summary">I study AI and machine learning at VIT Bhopal. I’ve built tools for personal finance, student career exploration, and Linux automation.</p>
+                    <dl class="background">
+                        <div id="experience">
+                            <dt class="mono">Internship <span>2026</span></dt>
+                            <dd><strong>SAIL · Bhilai Steel Plant</strong><br>Built SnapSpend during a project-based internship.</dd>
+                        </div>
+                        <div id="education">
+                            <dt class="mono">Education <span>Since 2024</span></dt>
+                            <dd><strong>VIT Bhopal University</strong><br>B.Tech in Computer Science (AI &amp; ML)</dd>
+                        </div>
+                        <div id="skills">
+                            <dt class="mono">Tools I use</dt>
+                            <dd>Python, C++, Java, React, PostgreSQL, scikit-learn, Linux</dd>
+                        </div>
+                    </dl>
+                </div>
+                <div class="about-media">
+                    <figure class="reel">
+                        <div class="reel-media">
+                            <img class="reel-poster" src="assets/media/portrait.webp" width="900" height="900" loading="lazy" decoding="async" alt="Anurag Yadav looking off camera under warm lights">
+                            <video class="reel-video" data-src="assets/media/portrait-reel.mp4" width="800" height="800" muted loop playsinline preload="none" aria-hidden="true"></video>
+                            <div class="reel-crop" aria-hidden="true"></div>
+                        </div>
+                        <figcaption class="reel-caption">
+                            <span class="reel-caption-name mono"><span class="reel-dot" aria-hidden="true"></span> Portrait reel</span>
+                            <div class="reel-controls" hidden>
+                                <span class="reel-count mono" aria-hidden="true">01 / 03</span>
+                                <div class="reel-frames" role="group" aria-label="Choose a shot">
+                                    <button type="button" data-start="0" aria-label="Shot 1, night portrait" aria-current="true"></button>
+                                    <button type="button" data-start="5" aria-label="Shot 2, courtyard portrait"></button>
+                                    <button type="button" data-start="10" aria-label="Shot 3, black and white portrait"></button>
+                                </div>
+                                <button class="reel-toggle" type="button" aria-label="Play portrait reel" title="Play portrait reel">
+                                    <span class="playback-icon" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </figcaption>
+                    </figure>
+                    <figure class="about-photo">
+                        <img src="assets/media/at-work.webp" width="900" height="675" loading="lazy" decoding="async" alt="Anurag working on a laptop">
+                        <figcaption class="mono">At my desk</figcaption>
+                    </figure>
+                </div>
             </div>
         </section>
 
@@ -77,7 +128,7 @@
                 </div>
 
                 <div class="project-grid">
-                    <article class="project project-featured" id="snapspend">
+                    <article class="project" id="snapspend">
                         <a class="project-link" href="https://github.com/anuragyadav0311/SnapSpend" data-case="case-spend" aria-labelledby="spend-title">
                             <div class="project-art art-spend" aria-hidden="true">
                                 <div class="art-grid"></div>
@@ -162,38 +213,6 @@
             </div>
         </section>
 
-        <section class="about shell section-pad" id="about" aria-labelledby="about-title">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow"><span class="accent-line" aria-hidden="true"></span> Profile</p>
-                    <h2 id="about-title">About me<span class="accent">.</span></h2>
-                </div>
-            </div>
-            <div class="about-grid">
-                <figure class="about-photo">
-                    <img src="assets/media/at-work.webp" width="900" height="675" loading="lazy" decoding="async" alt="Anurag working on a laptop">
-                    <figcaption class="mono">Away from the camera, at the keyboard.</figcaption>
-                </figure>
-                <div>
-                    <p class="about-intro">I’m Anurag, a computer science student who likes taking a model all the way from an experiment to an app someone can use.</p>
-                    <p class="about-summary">I study AI and machine learning at VIT Bhopal. I’ve built tools for personal finance, student career exploration, and Linux automation.</p>
-                    <dl class="background">
-                        <div id="experience">
-                            <dt class="mono">Internship <span>2026</span></dt>
-                            <dd><strong>SAIL · Bhilai Steel Plant</strong><br>Built SnapSpend during a project-based internship.</dd>
-                        </div>
-                        <div id="education">
-                            <dt class="mono">Education <span>Since 2024</span></dt>
-                            <dd><strong>VIT Bhopal University</strong><br>B.Tech in Computer Science (AI &amp; ML)</dd>
-                        </div>
-                        <div id="skills">
-                            <dt class="mono">Tools I use</dt>
-                            <dd>Python, C++, Java, React, PostgreSQL, scikit-learn, Linux</dd>
-                        </div>
-                    </dl>
-                </div>
-            </div>
-        </section>
     </main>
 
     <footer class="contact" id="contact" aria-labelledby="contact-title">
@@ -209,7 +228,6 @@
             </div>
             <div class="footer-bottom mono">
                 <span>© 2026 Anurag Yadav</span>
-                <span class="local-time">India<span data-clock></span></span>
                 <a href="#top">Back to top <span class="arrow" aria-hidden="true">↑</span></a>
             </div>
         </div>

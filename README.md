@@ -1,6 +1,6 @@
 # Anurag Yadav’s portfolio
 
-A static portfolio for applied machine learning, full-stack projects, and Linux tools. The home page pairs a short silent portrait reel with three case studies and a project index. The résumé page links to the existing Google Drive copy.
+A static portfolio for applied machine learning, full-stack projects, and Linux tools. The home page opens with a Y2K-inspired collage, followed by a photo-led introduction, a short silent portrait reel, and three case studies. The résumé page links to the existing Google Drive copy.
 
 ## Preview locally
 
@@ -19,11 +19,17 @@ Open [localhost:8000](http://localhost:8000).
 ## Site files
 
 - `index.html` contains the portfolio copy, project links, and case studies.
-- `style.css` controls the layout and visual design. `script.js` adds reel controls, project dialogs, and an India time display.
-- `assets/media/` contains the optimized portrait poster, silent reel, and about photo used by the website.
+- `style.css` controls the layout and visual design. `script.js` adds scroll and pointer effects, reel controls, project dialogs, and an India time display.
+- `assets/media/` contains the optimized portrait poster, silent reel, about photo, and a generated chrome sculpture used in the hero.
 - `assets/fonts/` contains subsets of the IBM Plex fonts and their license.
 
 The poster is available without JavaScript. The reel has manual playback and shot controls, respects the system’s reduced-motion setting, and pauses offscreen. The project cards link directly to GitHub when JavaScript is disabled.
+
+## Hero artwork
+
+The [chrome sculpture](assets/media/chrome-orbit.webp) was created with built-in image generation from this prompt.
+
+> Use case: stylized-concept. Create one isolated surreal Y2K sculpture for a website hero on a genuinely transparent background. A single continuous, large, beautifully hand-shaped liquid-chrome orbital knot, like a hollow orbital ring with a twisted four-point star crossing through it and a central opening. Sweeping asymmetric 3D shape, reflective polished silver, thin clear glass fins folded into the chrome, refracted cyan, lavender and hot lilac edges, deep indigo reflections, white specular highlights and dark negative spaces. A glossy tactile early-2000s futurist product render, with contemporary editorial restraint. Strong silhouette and mostly hollow center, so it can overlap a corner of a real portrait without covering the face. Square view, entire single object fully in frame with neat tight margins. Clean isolated alpha, no background plate, no floor or shadow on a floor, no text, no typography, no symbols or branding.
 
 ## GitHub Pages
 
