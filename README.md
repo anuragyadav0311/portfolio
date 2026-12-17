@@ -22,7 +22,7 @@ Open [localhost:8000](http://localhost:8000).
 - `style.css` defines the Velvet Chocolate Delight palette and scroll-linked visuals. `script.js` adds section reveals, 3D project hover effects, reel controls, project dialogs, and an India time display.
 - `sculpture.js` renders the hero’s chrome sculpture in WebGL. It rotates by dragging, with the arrow keys, or with the controls beside it.
 - `carousel.js` rotates the technical stack and interests at 12° per second while in view. Autoplay pauses on hover, focus, and drag. Drag and arrow-key navigation remain available with reduced motion.
-- `focus-lens.js` adds a 2.4× magnifier to About Me on mouse input. Reduced motion disables the lens.
+- `focus-lens.js` adds a 200px magnifier with soft edges and 2.4× zoom to About Me on mouse input. Reduced motion disables the lens.
 - `assets/media/` contains the optimized portrait poster, silent reel, about photo, and a generated chrome sculpture used in the hero.
 - `assets/fonts/` contains subsets of the IBM Plex fonts and their license.
 
