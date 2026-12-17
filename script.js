@@ -54,100 +54,66 @@ function setupPortraitReel() {
     const video = reel.querySelector("video");
     if (!video.canPlayType('video/mp4; codecs="avc1.64001f"')) return;
 
-    const controls = reel.querySelector(".reel-controls");
-    const toggle = controls.querySelector(".reel-toggle");
-    const count = controls.querySelector(".reel-count");
-    const shots = [...controls.querySelectorAll("[data-start]")];
+    const toggle = reel.querySelector(".reel-hit");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let wantsPlayback = !reducedMotion.matches && !navigator.connection?.saveData;
     let inView = false;
-    let selectedShot = 0;
-
-    function loadVideo() {
-        if (video.hasAttribute("src")) return;
-        video.preload = "auto";
-        video.src = video.dataset.src;
-    }
+    let hovered = false;
+    let playWhileHovered = false;
 
     function updateToggle() {
-        const playing = !video.paused;
-        const label = playing ? "Pause portrait reel" : "Play portrait reel";
-        toggle.toggleAttribute("data-playing", playing);
-        toggle.setAttribute("aria-label", label);
-        toggle.title = label;
-    }
-
-    function setShot(index) {
-        selectedShot = index;
-        for (const [shotIndex, shot] of shots.entries()) {
-            if (shotIndex === index) {
-                shot.setAttribute("aria-current", "true");
-            } else {
-                shot.removeAttribute("aria-current");
-            }
-        }
-        count.textContent = `${String(index + 1).padStart(2, "0")} / ${String(shots.length).padStart(2, "0")}`;
+        toggle.setAttribute("aria-label", video.paused ? "Play portrait reel" : "Pause portrait reel");
     }
 
     function syncPlayback() {
-        if (!wantsPlayback || !inView || document.hidden) {
+        if (!wantsPlayback || !inView || document.hidden || (hovered && !playWhileHovered)) {
             video.pause();
             return;
         }
-        loadVideo();
+        if (!video.hasAttribute("src")) {
+            video.preload = "auto";
+            video.src = video.dataset.src;
+        }
         video.play().catch((error) => {
             if (error.name === "NotAllowedError") wantsPlayback = false;
             updateToggle();
         });
     }
 
-    toggle.addEventListener("click", () => {
-        wantsPlayback = video.paused;
+    reel.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse") return;
+        hovered = true;
         syncPlayback();
     });
-
-    function seekShot(index) {
-        loadVideo();
-        video.currentTime = Number(shots[index].dataset.start);
-        setShot(index);
+    reel.addEventListener("pointerleave", () => {
+        hovered = false;
+        playWhileHovered = false;
         syncPlayback();
-    }
-
-    for (const [index, shot] of shots.entries()) {
-        shot.addEventListener("click", () => seekShot(index));
-    }
-    for (const button of controls.querySelectorAll("[data-step]")) {
-        button.addEventListener("click", () => {
-            seekShot((selectedShot + Number(button.dataset.step) + shots.length) % shots.length);
-        });
-    }
+    });
+    toggle.addEventListener("click", () => {
+        wantsPlayback = video.paused;
+        playWhileHovered = hovered && wantsPlayback;
+        syncPlayback();
+    });
 
     video.addEventListener("loadeddata", () => video.classList.add("is-ready"));
     video.addEventListener("play", updateToggle);
     video.addEventListener("pause", updateToggle);
-    video.addEventListener("timeupdate", () => {
-        if (video.seeking) return;
-        const index = shots.findLastIndex((shot) => video.currentTime >= Number(shot.dataset.start));
-        if (index !== selectedShot && index >= 0) setShot(index);
-    });
-
     video.addEventListener("error", () => {
-        controls.hidden = true;
+        toggle.hidden = true;
         video.classList.remove("is-ready");
     });
-
     reducedMotion.addEventListener("change", (event) => {
         wantsPlayback = !event.matches && !navigator.connection?.saveData;
         syncPlayback();
     });
     document.addEventListener("visibilitychange", syncPlayback);
 
-    const observer = new IntersectionObserver(([entry]) => {
+    new IntersectionObserver(([entry]) => {
         inView = entry.isIntersecting;
         syncPlayback();
-    }, { threshold: 0.2 });
-    observer.observe(reel);
-    controls.hidden = false;
+    }, { threshold: .2 }).observe(reel);
+    toggle.hidden = false;
 }
 
 function setupCaseStudies() {

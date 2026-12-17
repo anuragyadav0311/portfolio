@@ -1,14 +1,11 @@
 for (const carousel of document.querySelectorAll(".profile-carousel")) {
     const track = carousel.querySelector(".profile-entries");
     const cards = [...track.children];
-    const controls = carousel.querySelector(".carousel-controls");
-    const count = carousel.querySelector(".carousel-count");
     const status = carousel.querySelector(".carousel-status");
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     let position = 0;
     let target = null;
     let cardWidth = 0;
-    let active = -1;
     let frame = 0;
     let lastFrame = 0;
     let drag = null;
@@ -17,7 +14,7 @@ for (const carousel of document.querySelectorAll(".profile-carousel")) {
     let hovered = false;
 
     const cardAngle = .73;
-    const autoplayRadiansPerSecond = 18 * Math.PI / 180;
+    const autoplayRadiansPerSecond = 12 * Math.PI / 180;
     const wrap = (value) => ((value % cards.length) + cards.length) % cards.length;
     const nearest = (index) => wrap(index - position + cards.length / 2) - cards.length / 2;
 
@@ -34,11 +31,7 @@ for (const carousel of document.querySelectorAll(".profile-carousel")) {
             card.style.zIndex = String(Math.ceil((cards.length - distance) * 100));
             card.style.visibility = distance < 1.6 ? "visible" : "hidden";
         }
-        const index = wrap(Math.round(position));
-        if (active !== index) {
-            active = index;
-            count.textContent = `${index + 1} / ${cards.length}`;
-        }
+
     }
 
     function canAutoplay() {
@@ -91,11 +84,6 @@ for (const carousel of document.querySelectorAll(".profile-carousel")) {
         }
         syncAutoplay();
     }
-
-    controls.addEventListener("click", (event) => {
-        const button = event.target.closest("[data-carousel-step]");
-        if (button) select(Math.round(target ?? position) + Number(button.dataset.carouselStep));
-    });
 
     carousel.addEventListener("keydown", (event) => {
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -179,7 +167,6 @@ for (const carousel of document.querySelectorAll(".profile-carousel")) {
     track.tabIndex = 0;
     track.setAttribute("aria-label", "Use the left and right arrow keys to switch cards");
     track.setAttribute("role", "group");
-    controls.hidden = false;
     cardWidth = cards[0].offsetWidth;
     paint();
 }

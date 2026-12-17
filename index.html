@@ -15,7 +15,7 @@
     <script src="script.js" defer></script>
     <script src="sculpture.js" defer></script>
     <script src="carousel.js" defer></script>
-    <script src="ghost-cursor.js" defer></script>
+    <script src="focus-lens.js" defer></script>
 </head>
 <body id="top">
     <a class="skip-link" href="#hero">Skip to content</a>
@@ -79,7 +79,6 @@
         </section>
 
         <section class="about section-pad" id="about" aria-labelledby="about-title">
-            <canvas class="ghost-cursor" aria-hidden="true"></canvas>
             <div class="shell">
                 <div class="section-heading" data-reveal>
                     <div>
@@ -104,28 +103,8 @@
                                 <img class="reel-poster" src="assets/media/reel-poster.webp" width="900" height="900" loading="lazy" decoding="async" alt="Anurag Yadav with arms crossed beside a courtyard pool at night">
                                 <video class="reel-video" data-src="assets/media/portrait-reel.mp4" width="800" height="800" muted loop playsinline preload="none" aria-hidden="true"></video>
                                 <div class="reel-crop" aria-hidden="true"></div>
+                                <button class="reel-hit" type="button" aria-label="Play portrait reel" hidden></button>
                             </div>
-                            <figcaption class="reel-caption">
-                                <span class="reel-caption-name mono"><span class="reel-dot" aria-hidden="true"></span> Portrait reel</span>
-                                <div class="reel-controls" hidden>
-                                    <span class="reel-count mono" aria-hidden="true">01 / 04</span>
-                                    <button class="reel-step" type="button" data-step="-1" aria-label="Previous shot">←</button>
-                                    <div class="reel-frames" role="group" aria-label="Choose a shot">
-                                        <button type="button" data-start="0" aria-label="Shot 1, Courtyard portrait" aria-current="true"><img src="assets/media/reel-shot-1.webp" width="140" height="140" alt="" loading="lazy"></button>
-                                        <button type="button" data-start="4" aria-label="Shot 2, By the pool"><img src="assets/media/reel-shot-2.webp" width="140" height="140" alt="" loading="lazy"></button>
-                                        <button type="button" data-start="8" aria-label="Shot 3, On the field"><img src="assets/media/reel-shot-3.webp" width="140" height="140" alt="" loading="lazy"></button>
-                                        <button type="button" data-start="12" aria-label="Shot 4, Black and white portrait"><img src="assets/media/reel-shot-4.webp" width="140" height="140" alt="" loading="lazy"></button>
-                                    </div>
-                                    <button class="reel-step" type="button" data-step="1" aria-label="Next shot">→</button>
-                                    <button class="reel-toggle" type="button" aria-label="Play portrait reel" title="Play portrait reel">
-                                        <span class="playback-icon" aria-hidden="true"></span>
-                                    </button>
-                                </div>
-                            </figcaption>
-                        </figure>
-                        <figure class="about-photo" data-reveal>
-                            <img src="assets/media/at-work.webp" width="900" height="675" loading="lazy" decoding="async" alt="Anurag working on a laptop">
-                            <figcaption class="mono">At my desk</figcaption>
                         </figure>
                     </div>
                 </div>
@@ -158,11 +137,6 @@
                                     <li>Data structures</li><li>Algorithms</li><li>OOP</li><li>System optimization</li><li>Competitive programming</li>
                                 </ul>
                             </article>
-                        </div>
-                        <div class="carousel-controls" hidden>
-                            <button type="button" data-carousel-step="-1" aria-label="Previous card">←</button>
-                            <span class="carousel-count mono" aria-hidden="true"></span>
-                            <button type="button" data-carousel-step="1" aria-label="Next card">→</button>
                         </div>
                         <span class="carousel-status sr-only" role="status"></span>
                     </div>
@@ -223,11 +197,6 @@
                                 <h4>Fitness &amp; Strength Training</h4>
                                 <p>I train regularly at the gym to build strength, resilience, and discipline, and to support my overall well-being.</p>
                             </article>
-                        </div>
-                        <div class="carousel-controls" hidden>
-                            <button type="button" data-carousel-step="-1" aria-label="Previous card">←</button>
-                            <span class="carousel-count mono" aria-hidden="true"></span>
-                            <button type="button" data-carousel-step="1" aria-label="Next card">→</button>
                         </div>
                         <span class="carousel-status sr-only" role="status"></span>
                     </div>
