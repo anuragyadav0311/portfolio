@@ -1,68 +1,33 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
-
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume Preview - Anurag Yadav</title>
-    <meta name="description" content="Preview the resume of Anurag Yadav.">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11120f">
+    <meta name="description" content="Anurag Yadav’s résumé and portfolio links.">
+    <title>Résumé — Anurag Yadav</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png">
     <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
 </head>
-
-<body class="resume-page">
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">AY</a>
-            <div class="nav-right">
-                <span class="nav-portfolio-text">Resume</span>
-                <a href="index.html" class="nav-resume-link">Portfolio</a>
-                <a href="https://drive.google.com/file/d/1Ly6xPCC-LAlnCLudNqwaZnLWSmmRWYYe/view?usp=sharing"
-                    target="_blank" class="nav-icon-link" title="Open in Google Drive">
-                    <i class="ri-external-link-line"></i>
-                </a>
-                <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
-                    <i class="ri-sun-line" id="themeIcon"></i>
-                </button>
-            </div>
+<body>
+    <a class="skip-link" href="#resume-main">Skip to content</a>
+    <header class="site-header">
+        <div class="shell header-inner resume-header">
+            <a class="brand" href="index.html" aria-label="Anurag Yadav, home">ay<span>.</span></a>
+            <a class="resume-link" href="index.html"><span class="arrow" aria-hidden="true">←</span> Portfolio</a>
         </div>
-    </nav>
-
-    <main class="resume-shell">
-        <header class="resume-header">
-            <div>
-                <span class="resume-kicker">Resume Preview</span>
-                <h1>Anurag Yadav</h1>
-            </div>
-            <div class="resume-actions">
-                <a href="https://drive.google.com/file/d/1Ly6xPCC-LAlnCLudNqwaZnLWSmmRWYYe/view?usp=sharing"
-                    target="_blank" class="resume-action">
-                    <i class="ri-external-link-line"></i>
-                    <span>Open</span>
-                </a>
-                <a href="https://drive.google.com/uc?export=download&id=1Ly6xPCC-LAlnCLudNqwaZnLWSmmRWYYe"
-                    class="resume-action resume-action-primary">
-                    <i class="ri-download-2-line"></i>
-                    <span>Download</span>
-                </a>
-            </div>
-        </header>
-
-        <section class="resume-viewer" aria-label="Resume preview">
-            <iframe title="Anurag Yadav resume"
-                src="https://drive.google.com/file/d/1Ly6xPCC-LAlnCLudNqwaZnLWSmmRWYYe/preview"
-                allow="autoplay"></iframe>
-        </section>
+    </header>
+    <main class="shell section-pad resume-page" id="resume-main">
+        <p class="eyebrow"><span class="accent-line" aria-hidden="true"></span> Anurag Yadav</p>
+        <h1>Résumé<span class="accent">.</span></h1>
+        <div class="resume-actions">
+            <a class="button button-accent" href="https://drive.google.com/file/d/1Ly6xPCC-LAlnCLudNqwaZnLWSmmRWYYe/view?usp=sharing">Open on Google Drive <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="https://drive.google.com/uc?export=download&amp;id=1Ly6xPCC-LAlnCLudNqwaZnLWSmmRWYYe">Download PDF <span class="arrow" aria-hidden="true">↓</span></a>
+        </div>
+        <details class="resume-preview">
+            <summary>Preview résumé</summary>
+            <iframe src="https://drive.google.com/file/d/1Ly6xPCC-LAlnCLudNqwaZnLWSmmRWYYe/preview" title="Anurag Yadav’s résumé on Google Drive" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        </details>
     </main>
-
-    <script src="script.js"></script>
 </body>
-
 </html>
