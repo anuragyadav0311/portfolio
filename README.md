@@ -21,7 +21,7 @@ Open [localhost:8000](http://localhost:8000).
 - `index.html` contains the portfolio copy, project links, and case studies.
 - `intro.js` runs a 2.5-second lattice loader, a 1.85-second rippling wave, and a cursor swarm that assembles the hero. Reloading clears the section anchor and restarts the loader at the top. Opening a direct section link still goes to that section. Escape or scrolling skips the sequence. With reduced motion, only a static lattice and timer appear on reload.
 - `style.css` defines the Velvet Chocolate Delight palette and scroll-linked visuals. `script.js` adds section reveals, 3D project hover effects, reel controls, project dialogs, and an India time display.
-- `sculpture.js` renders the hero’s chrome sculpture in WebGL. It rotates by dragging, with the arrow keys, or with the controls beside it.
+- `sculpture.js` renders the hero’s chrome sculpture in WebGL. Drag it or use the arrow keys to rotate it. Press Home to reset the view.
 - `carousel.js` rotates the technical stack and interests at 12° per second while in view. Autoplay pauses on hover, focus, and drag. Drag and arrow-key navigation remain available with reduced motion.
 - `focus-lens.js` adds a 200px magnifier with soft edges and 2.4× zoom to About Me on mouse input. Reduced motion disables the lens.
 - `grid-scan.js` draws the perspective grid behind Let’s Talk. The scan runs for 2.4 seconds and rests for 1.6 seconds. Moving the pointer shifts the perspective, and clicking or tapping the background sends out a ripple. It pauses offscreen and stays still with reduced motion.

@@ -168,7 +168,6 @@
     const surface = sculpture.querySelector(".sculpture-view");
     const canvas = sculpture.querySelector("canvas");
     const hero = sculpture.closest(".hero");
-    const tools = sculpture.querySelector(".sculpture-tools");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const initial = { pitch: .42, yaw: -.26 };
     const current = { ...initial };
@@ -217,17 +216,11 @@
         surface.setAttribute("tabindex", "0");
         surface.setAttribute("role", "group");
         surface.setAttribute("aria-label", "3D chrome sculpture. Use the arrow keys to rotate and Home to reset.");
-        tools.hidden = false;
         refresh();
     }
 
     initialize();
     if (!draw) return;
-
-    for (const button of tools.querySelectorAll("[data-rotation]")) {
-        button.addEventListener("click", () => rotate(0, Number(button.dataset.rotation) * .55));
-    }
-    tools.querySelector("[data-reset]").addEventListener("click", reset);
 
     surface.addEventListener("keydown", (event) => {
         const step = .23;
@@ -277,7 +270,6 @@
         surface.removeAttribute("tabindex");
         surface.removeAttribute("role");
         surface.removeAttribute("aria-label");
-        tools.hidden = true;
     });
     canvas.addEventListener("webglcontextrestored", initialize);
 })();

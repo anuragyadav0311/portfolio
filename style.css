@@ -391,37 +391,6 @@ main [id], #contact { scroll-margin-top: calc(var(--header-height) + 12px); }
     pointer-events: auto;
 }
 .sculpture-view[data-dragging] { cursor: grabbing; }
-.sculpture-tools {
-    position: absolute;
-    z-index: 1;
-    top: 12%;
-    right: 0;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 3px 4px 3px 11px;
-    border: 1px solid #d6c9ba77;
-    border-radius: 99px;
-    background: #331f1ae8;
-    box-shadow: 0 7px 20px #25130f69;
-    color: var(--paper);
-    font-size: .63rem;
-    pointer-events: auto;
-}
-.sculpture-buttons { display: flex; align-items: center; gap: 2px; }
-.sculpture-buttons button {
-    display: grid;
-    place-items: center;
-    width: 31px;
-    height: 30px;
-    padding: 0;
-    border: 1px solid transparent;
-    border-radius: 50%;
-    background: #d7c6b218;
-    color: var(--accent);
-    font: 1.05rem/1 system-ui, sans-serif;
-}
-.sculpture-buttons button:hover { border-color: var(--accent); }
 
 .hero-terminal {
     width: clamp(105px, 15.8vw, 220px);
@@ -1279,16 +1248,6 @@ body:has(.case-dialog[open]) { overflow: hidden; }
     .hero-atmosphere::after { inset: 18% -21% 18%; rotate: 13deg; }
     .hero-atmosphere i:nth-child(1) { left: 17%; top: 13%; }
     .hero-sculpture { width: clamp(148px, 41vw, 207px); top: 0; right: -8px; }
-    .sculpture-tools {
-        top: 15%;
-        right: 88%;
-        gap: 4px;
-        padding: 3px;
-        flex-direction: column;
-        border-radius: 14px;
-        font-size: .56rem;
-    }
-    .sculpture-buttons button { width: 30px; height: 30px; }
     .hero-terminal { width: clamp(100px, 28vw, 142px); bottom: 11%; left: 1%; }
     .hero-copy .eyebrow { font-size: .65rem; }
     .hero h1 {
